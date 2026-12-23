@@ -2,7 +2,7 @@
 # Refaz docs/images/keymap.svg quando o keymap, o layout ou o script entram no commit.
 set -e
 
-git diff --cached --quiet -- config/totem.keymap \
+git diff --cached --quiet -- config/totem.keymap 'config/*.dtsi' \
     config/boards/shields/totem/totem-layouts.dtsi scripts/draw_keymap.py && exit 0
 
 # Desenha a versão do commit, não a do diretório de trabalho.

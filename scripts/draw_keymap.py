@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera docs/images/keymap.svg a partir de config/totem.keymap.
+"""Gera docs/images/keymap.svg a partir de config/totem.keymap e dos arquivos que ele inclui.
 
 Uso: python3 scripts/draw_keymap.py
 Teclas e combos vêm do keymap. Os títulos e as instruções das layers ficam em `sec`.
@@ -9,7 +9,9 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-km = re.sub(r'//[^\n]*', '', (ROOT / 'config/totem.keymap').read_text())
+km = re.sub(r'^#include "(.+?)"', lambda m: (ROOT / 'config' / m[1]).read_text(),
+            (ROOT / 'config/totem.keymap').read_text(), flags=re.M)
+km = re.sub(r'//[^\n]*', '', km)
 layout = (ROOT / 'config/boards/shields/totem/totem-layouts.dtsi').read_text()
 A = [[int(v.strip('()')) for v in m[1].split()] for m in re.finditer(r'key_physical_attrs\s+([^>]+)>', layout)]
 assert len(A) == 38
@@ -60,8 +62,14 @@ POS = {k: int(v) for k, v in re.findall(r'#define\s+([LR][TMBH]\d)\s+(\d+)', km)
 def combos():
     """Combos das layers base; marca os que existem em um só sistema."""
     found = {}
+    props = []
+    for args in re.findall(r'^\s*COMBO_MAC_LINUX\((.*)\)\s*$', km, re.M):
+        _, keys, mac, linux = (a.strip() for a in args.split(','))
+        props += [{'key-positions': keys, 'bindings': mac, 'layers': 'MAC'},
+                  {'key-positions': keys, 'bindings': linux, 'layers': 'WINDOWS'}]
     for body in re.findall(r'combo_\w+\s*\{(.*?)\}', km, re.S):
-        prop = {k: ' '.join(v.split()) for k, v in re.findall(r'([\w-]+)\s*=\s*<(.*?)>;', body, re.S)}
+        props.append({k: ' '.join(v.split()) for k, v in re.findall(r'([\w-]+)\s*=\s*<(.*?)>;', body, re.S)})
+    for prop in props:
         keys = sorted(POS[k] if k in POS else int(k) for k in prop['key-positions'].split())
         layers = prop.get('layers', 'MAC WINDOWS').split()
         if 'GAMING' in layers:
