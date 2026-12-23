@@ -22,15 +22,14 @@
 #include <dt-bindings/zmk/outputs.h>
 
 // Mesma ordem em que as layers aparecem no keymap.
-#define MAC         0
-#define LINUX       1
-#define DOTA        2  // abaixo de NUM_LAYER, que ela abre pelo polegar
-#define TIRO        3
-#define TIRO_EXTRA  4  // acima de TIRO
-#define NUM_LAYER   5
-#define SYMBOL      6
-#define NAVIGATION  7
-#define ADJUST      8
+#define BASE        0
+#define DOTA        1  // abaixo de NUM_LAYER, que ela abre pelo polegar
+#define TIRO        2
+#define TIRO_EXTRA  3  // acima de TIRO
+#define NUM_LAYER   4
+#define SYMBOL      5
+#define NAVIGATION  6
+#define ADJUST      7
 
 // Apelidos das posições: L/R = lado, T/M/B/H = cima/meio/baixo/polegar, 0 = mais perto do centro.
 #define LT0  4  // left-top row (innermost)
@@ -94,21 +93,10 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // Base no Mac. Igual à linux_layer; o que muda são os combos.
+        // Mac e Linux usam a mesma base. Super é o Cmd no Mac.
         // O L manda o Alt esquerdo: no layout internacional do Linux, o direito vira AltGr.
-        mac_layer {
-            label = "MAC";
-            bindings = <
-                         &kp Q        &kp W        &kp E         &kp R                       &kp T                        &kp Y    &kp U                  &kp I         &kp O        &kp P
-                         &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F                &kp G                        &kp H    &hmr RSHFT J           &hmr RCTRL K  &hmr LALT L  &hmr RGUI SEMI
-                &kp TAB  &kp Z        &kp X        &kp C         &kp V                       &kp B                        &kp N    &kp M                  &kp COMMA     &kp DOT      &kp FSLH        &kp SQT
-                                                   &kp ESC       &lt_thumb NAVIGATION SPACE  &lt_thumb NUM_LAYER TAB      &kp RET  &lt_thumb SYMBOL BSPC  &kp DEL
-            >;
-        };
-
-        // Base no Linux.
-        linux_layer {
-            label = "LINUX";
+        base_layer {
+            label = "BASE";
             bindings = <
                          &kp Q        &kp W        &kp E         &kp R                       &kp T                        &kp Y    &kp U                  &kp I         &kp O        &kp P
                          &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F                &kp G                        &kp H    &hmr RSHFT J           &hmr RCTRL K  &hmr LALT L  &hmr RGUI SEMI
@@ -187,10 +175,10 @@
         adjust_layer {
             label = "ADJ";
             bindings = <
-                            &trans          &studio_unlock      &trans           &trans        &trans            &trans  &trans  &trans  &trans  &trans
-                            &switch_to_mac  &switch_to_linux    &switch_to_ipad  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans  &trans
-                &bt BT_CLR  &tog DOTA       &tog TIRO           &trans           &trans        &trans            &trans  &trans  &trans  &trans  &trans  &bootloader
-                                                                &trans           &trans        &trans            &trans  &trans  &trans
+                            &trans        &studio_unlock  &trans        &trans        &trans            &trans  &trans  &trans  &trans  &trans
+                            &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans  &trans
+                &bt BT_CLR  &to DOTA      &to TIRO        &to BASE      &trans        &trans            &trans  &trans  &trans  &trans  &trans  &bootloader
+                                                          &trans        &trans        &trans            &trans  &trans  &trans
             >;
         };
     };

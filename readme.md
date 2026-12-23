@@ -21,7 +21,9 @@ Minha config [ZMK](https://zmk.dev/) (v0.3) para o [TOTEM](https://github.com/GE
 | [`config/boards/shields/totem`](config/boards/shields/totem) | Hardware: metades e dongle |
 | [`build.yaml`](build.yaml) | Firmwares que o GitHub compila |
 
-`MAC` e `LINUX` são as layers base. Para jogar há duas, ligadas pelos polegares a partir da `LINUX`: `DOTA` (Esc + Del) e `TIRO` (Esc + Enter), esta para CS e ARC Raiders.
+Mac e Linux usam a mesma layer `BASE`. Para jogar há duas, ligadas pelos polegares: `DOTA` (Esc + Del) e `TIRO` (Esc + Enter), esta para CS e ARC Raiders.
+
+No KDE, a busca precisa do atalho Super+Espaço, e trocar de janela usa o Super+Tab de fábrica.
 
 ## Mudar o keymap
 
