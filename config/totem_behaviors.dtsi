@@ -53,11 +53,10 @@
     macros {
         ZMK_MACRO(switch_to_mac, bindings= <&bt BT_SEL 0 &to MAC>;)
         ZMK_MACRO(switch_to_ipad, bindings= <&bt BT_SEL 2 &to MAC>;)
-        ZMK_MACRO(switch_to_windows, bindings= <&bt BT_SEL 1 &to WINDOWS>;)
-        ZMK_MACRO(toggle_gaming, bindings= <&tog GAMING>;)
+        ZMK_MACRO(switch_to_linux, bindings= <&bt BT_SEL 1 &to LINUX>;)
 
-        win_app_sw: win_app_sw {
-            label = "WINDOWS_APP_SWITCHER";
+        linux_app_sw: linux_app_sw {
+            label = "LINUX_APP_SWITCHER";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings

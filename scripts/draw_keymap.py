@@ -19,12 +19,12 @@ L={}
 for m in re.finditer(r'(\w+_layer) \{[^{}]*?bindings\s*=\s*<(.*?)>;',km,re.S):
     L[m[1]]=[' '.join(('&'+t).split()) for t in m[2].split('&') if t.strip()]
 for n,k in L.items(): assert len(k)==38,(n,len(k))
-if L['mac_layer'] != L['windows_layer']:
-    raise SystemExit('As layers MAC e WINDOWS ficaram diferentes: desenhe as duas em `sec`')
+if L['mac_layer'] != L['linux_layer']:
+    raise SystemExit('As layers MAC e LINUX ficaram diferentes: desenhe as duas em `sec`')
 S=dict(SEMI=';',COMMA=',',DOT='.',FSLH='/',SQT="'",TAB='Tab',ESC='Esc',SPACE='Espaço',RET='Enter',BSPC='Bksp',DEL='Del',EXCL='!',DQT='"',AT='@',HASH='#',DLLR='$',PRCNT='%',CARET='^',AMPS='&',KP_MULTIPLY='*',LPAR='(',RPAR=')',GRAVE='`',TILDE='~',MINUS='-',EQUAL='=',LBKT='[',RBKT=']',BSLH='\\',UNDER='_',PLUS='+',LBRC='{',RBRC='}',PIPE='|',LEFT='←',DOWN='↓',UP='↑',RIGHT='→',HOME='Home',END='End',PG_DN='PgDn',PG_UP='PgUp',LGUI='Super',RGUI='Super',LALT='Alt',RALT='AltGr',LCTRL='Ctrl',RCTRL='Ctrl',LSHFT='Shift',RSHFT='Shift')
 S.update({f'N{i}':str(i) for i in range(10)})
 LY={'NAVIGATION':('NAV','nav'),'NUM_LAYER':('NUM','num'),'SYMBOL':('SÍMB','sym')}
-SP={'&toggle_gaming':('Jogos','alterna'),'&switch_to_mac':('Mac','layer'),'&switch_to_windows':('Linux','layer'),'&switch_to_ipad':('iPad','layer'),'&bootloader':('Boot','dir. só'),'&studio_unlock':('Studio','destrava'),'&bt BT_CLR':('BT','limpar'),'&bt BT_SEL 3':('BT 4',''),'&bt BT_SEL 4':('BT 5','inativo')}
+SP={'&tog DOTA':('Dota','alterna'),'&tog TIRO':('Tiro','alterna'),'&mo NUM_LAYER':('NUM','segure'),'&mo TIRO_EXTRA':('Extra','segure'),'&switch_to_mac':('Mac','layer'),'&switch_to_linux':('Linux','layer'),'&switch_to_ipad':('iPad','layer'),'&bootloader':('Boot','dir. só'),'&studio_unlock':('Studio','destrava'),'&bt BT_CLR':('BT','limpar'),'&bt BT_SEL 3':('BT 4',''),'&bt BT_SEL 4':('BT 5','inativo')}
 def lab(b):
     p=b.split()
     if b=='&trans': return None
@@ -51,11 +51,11 @@ sec=[('Base: Mac e Linux','As duas são iguais.|A segunda linha é o que a tecla
 ('Símbolos','Segure Bksp (polegar direito central).','symbol_layer',{36:('Bksp','sym')}),
 ('Navegação','Segure Espaço (polegar esquerdo central).','navigation_layer',{33:('Espaço','nav')}),
 ('Ajustes','Segure Tab e depois Bksp, nessa ordem.','adjust_layer',{34:('Tab','num'),36:('Bksp','sym')}),
-('Jogos','Liga em Ajustes (tecla Jogos) ou com Esc + Del dos polegares, este só a partir da layer Linux.|Bksp e Del continuam iguais aos da base.','gaming_layer',{})]
-ACT = {'Z': 'Desfazer', 'C': 'Copiar', 'V': 'Colar', 'X': 'Recortar', 'A': 'Selecionar tudo', 'F': 'Buscar', 'W': 'Fechar aba ou janela'}
-ACT = {f'&kp {mod}({k})': v for mod in ('LC', 'LG') for k, v in ACT.items()}
-ACT.update({'&kp LA(SPACE)': 'Spotlight / Alt+Espaço', '&kp LG(SPACE)': 'Spotlight / Alt+Espaço', '&sk LSHFT': 'Shift na próxima letra',
-            '&caps_word': 'Caps Word', '&win_app_sw': 'Trocar de app (segure)', '&mac_app_sw': 'Trocar de app (segure)'})
+('Dota','Liga e desliga com Esc + Del dos polegares (a partir da layer Linux) ou em Ajustes.|O polegar esquerdo interno abre a layer Números.','dota_layer',{}),
+('Tiro: CS e ARC Raiders','Liga e desliga com Esc + Enter dos polegares (a partir da layer Linux) ou em Ajustes.','tiro_layer',{}),
+('Tiro, extra','Segure o polegar esquerdo interno dentro de Tiro.|Tecla tracejada mantém a função de Tiro.','tiro_extra_layer',{34:('Extra','sys')})]
+ACT = {'&kp LA(SPACE)': 'Spotlight / Alt+Espaço', '&kp LG(SPACE)': 'Spotlight / Alt+Espaço', '&sk LSHFT': 'Shift na próxima letra',
+            '&caps_word': 'Caps Word', '&linux_app_sw': 'Trocar de app (segure)', '&mac_app_sw': 'Trocar de app (segure)'}
 POS = {k: int(v) for k, v in re.findall(r'#define\s+([LR][TMBH]\d)\s+(\d+)', km)}
 
 
@@ -66,18 +66,18 @@ def combos():
     for args in re.findall(r'^\s*COMBO_MAC_LINUX\((.*)\)\s*$', km, re.M):
         _, keys, mac, linux = (a.strip() for a in args.split(','))
         props += [{'key-positions': keys, 'bindings': mac, 'layers': 'MAC'},
-                  {'key-positions': keys, 'bindings': linux, 'layers': 'WINDOWS'}]
+                  {'key-positions': keys, 'bindings': linux, 'layers': 'LINUX'}]
     for body in re.findall(r'combo_\w+\s*\{(.*?)\}', km, re.S):
         props.append({k: ' '.join(v.split()) for k, v in re.findall(r'([\w-]+)\s*=\s*<(.*?)>;', body, re.S)})
     for prop in props:
         keys = sorted(POS[k] if k in POS else int(k) for k in prop['key-positions'].split())
-        layers = prop.get('layers', 'MAC WINDOWS').split()
-        if 'GAMING' in layers:
-            continue  # descrito na seção Jogos
-        name = ' + '.join(lab(L['windows_layer'][k])[0] for k in keys) + (' (polegares)' if min(keys) >= 32 else '')
+        layers = prop.get('layers', 'MAC LINUX').split()
+        if {'DOTA', 'TIRO'} & set(layers):
+            continue  # descritos nas seções Dota e Tiro
+        name = ' + '.join(lab(L['linux_layer'][k])[0] for k in keys) + (' (polegares)' if min(keys) >= 32 else '')
         action = ACT.get(prop['bindings'], prop['bindings'].removeprefix('&kp '))
         found.setdefault((name, action), set()).update(layers)
-    return [(html.escape(n), html.escape(a) + ('' if {'MAC', 'WINDOWS'} <= ls else ' (Mac)' if 'MAC' in ls else ' (Linux)'))
+    return [(html.escape(n), html.escape(a) + ('' if {'MAC', 'LINUX'} <= ls else ' (Mac)' if 'MAC' in ls else ' (Linux)'))
             for (n, a), ls in found.items()]
 
 
@@ -101,7 +101,7 @@ for t, d, n, h in sec:
     out.append(f'<g transform="translate(0 {top})">{board(n, h)}</g>')
     y = top + 620
 out.append(f'<text class="t" x="0" y="{y+40}">Combos</text>')
-out.append(f'<text class="d" x="0" y="{y+80}">Aperte as teclas juntas, na layer base. Usam Ctrl no Linux e Cmd no Mac.</text>')
+out.append(f'<text class="d" x="0" y="{y+80}">Aperte as teclas juntas, na layer base.</text>')
 y += 110
 for i, (k, v) in enumerate(C):
     x, yy = (i % 2) * 775, y + (i // 2) * 56
