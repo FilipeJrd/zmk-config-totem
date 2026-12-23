@@ -22,15 +22,15 @@
 #include <dt-bindings/zmk/outputs.h>
 
 // Mesma ordem em que as layers aparecem no keymap.
-#define MAC              0
-#define MAC_BINDINGS     1
-#define WINDOWS          2
-#define WINDOWS_BINDINGS 3
-#define NUM_LAYER        4
-#define SYMBOL           5
-#define NAVIGATION       6
-#define ADJUST           7
-#define GAMING           8
+#define MAC         0
+#define LINUX       1
+#define DOTA        2  // abaixo de NUM_LAYER, que ela abre pelo polegar
+#define TIRO        3
+#define TIRO_EXTRA  4  // acima de TIRO
+#define NUM_LAYER   5
+#define SYMBOL      6
+#define NAVIGATION  7
+#define ADJUST      8
 
 // Apelidos das posições: L/R = lado, T/M/B/H = cima/meio/baixo/polegar, 0 = mais perto do centro.
 #define LT0  4  // left-top row (innermost)
@@ -94,47 +94,59 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // Base no Mac. Igual à windows_layer; o que muda são os combos.
+        // Base no Mac. Igual à linux_layer; o que muda são os combos.
+        // O L manda o Alt esquerdo: no layout internacional do Linux, o direito vira AltGr.
         mac_layer {
             label = "MAC";
             bindings = <
                          &kp Q        &kp W        &kp E         &kp R                       &kp T                        &kp Y    &kp U                  &kp I         &kp O        &kp P
-                         &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F                &kp G                        &kp H    &hmr RSHFT J           &hmr RCTRL K  &hmr RALT L  &hmr RGUI SEMI
+                         &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F                &kp G                        &kp H    &hmr RSHFT J           &hmr RCTRL K  &hmr LALT L  &hmr RGUI SEMI
                 &kp TAB  &kp Z        &kp X        &kp C         &kp V                       &kp B                        &kp N    &kp M                  &kp COMMA     &kp DOT      &kp FSLH        &kp SQT
                                                    &kp ESC       &lt_thumb NAVIGATION SPACE  &lt_thumb NUM_LAYER TAB      &kp RET  &lt_thumb SYMBOL BSPC  &kp DEL
-            >;
-        };
-
-        // Nenhuma tecla ativa esta layer. Apagar muda a numeração das outras (ver readme).
-        mac_bindings_layer {
-            label = "MAC BIND";
-            bindings = <
-                        &trans     &trans     &trans     &trans     &trans      &kp LG(Y)  &trans  &trans  &trans  &trans
-                        &kp LG(A)  &kp LG(S)  &kp LG(D)  &kp LG(F)  &trans      &trans     &trans  &trans  &trans  &trans
-                &trans  &kp LG(Z)  &kp LG(X)  &kp LG(C)  &kp LG(V)  &trans      &trans     &trans  &trans  &trans  &trans  &trans
-                                              &trans     &trans     &trans      &trans     &trans  &trans
             >;
         };
 
         // Base no Linux.
-        windows_layer {
-            label = "WINDOWS";
+        linux_layer {
+            label = "LINUX";
             bindings = <
                          &kp Q        &kp W        &kp E         &kp R                       &kp T                        &kp Y    &kp U                  &kp I         &kp O        &kp P
-                         &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F                &kp G                        &kp H    &hmr RSHFT J           &hmr RCTRL K  &hmr RALT L  &hmr RGUI SEMI
+                         &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F                &kp G                        &kp H    &hmr RSHFT J           &hmr RCTRL K  &hmr LALT L  &hmr RGUI SEMI
                 &kp TAB  &kp Z        &kp X        &kp C         &kp V                       &kp B                        &kp N    &kp M                  &kp COMMA     &kp DOT      &kp FSLH        &kp SQT
                                                    &kp ESC       &lt_thumb NAVIGATION SPACE  &lt_thumb NUM_LAYER TAB      &kp RET  &lt_thumb SYMBOL BSPC  &kp DEL
             >;
         };
 
-        // Nenhuma tecla ativa esta layer. Apagar muda a numeração das outras (ver readme).
-        windows_bindings_layer {
-            label = "WIN BIND";
+        // Dota 2: letras no lugar normal, sem home row mods. Esc + Del dos polegares liga e desliga.
+        dota_layer {
+            label = "DOTA";
             bindings = <
-                        &trans     &trans     &trans     &trans     &trans      &kp LC(Y)  &trans  &trans  &trans  &trans
-                        &kp LC(A)  &kp LC(S)  &kp LC(D)  &kp LC(F)  &trans      &trans     &trans  &trans  &trans  &trans
-                &trans  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &trans      &trans     &trans  &trans  &trans  &trans  &trans
-                                              &trans     &trans     &trans      &trans     &trans  &trans
+                         &kp Q  &kp W  &kp E     &kp R      &kp T            &kp Y    &kp U   &kp I      &kp O    &kp P
+                         &kp A  &kp S  &kp D     &kp F      &kp G            &kp H    &kp J   &kp K      &kp L    &kp SEMI
+                &kp TAB  &kp Z  &kp X  &kp C     &kp V      &kp B            &kp N    &kp M   &kp COMMA  &kp DOT  &kp FSLH  &kp BSLH
+                                       &kp LALT  &kp SPACE  &mo NUM_LAYER    &kp RET  &trans  &kp ESC
+            >;
+        };
+
+        // CS e ARC Raiders: WASD uma coluna para a direita. Esc + Enter dos polegares liga e desliga.
+        tiro_layer {
+            label = "TIRO";
+            bindings = <
+                       &kp TAB    &kp Q   &kp W   &kp E      &kp R             &kp Y    &kp U   &kp I      &kp O    &kp P
+                       &kp LSHFT  &kp A   &kp S   &kp D      &kp F             &kp H    &kp J   &kp K      &kp L    &kp SEMI
+                &kp G  &kp LCTRL  &kp N1  &kp N2  &kp N3     &kp V             &kp N    &kp M   &kp COMMA  &kp DOT  &kp FSLH  &tog TIRO
+                                          &kp N4  &kp SPACE  &mo TIRO_EXTRA    &kp RET  &trans  &kp ESC
+            >;
+        };
+
+        // Segure o polegar esquerdo interno em TIRO. Mantém W A S D, Shift e Ctrl.
+        tiro_extra_layer {
+            label = "TIRO +";
+            bindings = <
+                        &kp N5  &kp Z   &trans  &kp X   &kp C       &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans  &trans  &kp T       &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &kp B       &trans  &trans  &trans  &trans  &trans  &trans
+                                        &trans  &trans  &trans      &trans  &trans  &trans
             >;
         };
 
@@ -176,20 +188,9 @@
             label = "ADJ";
             bindings = <
                             &trans          &studio_unlock      &trans           &trans        &trans            &trans  &trans  &trans  &trans  &trans
-                            &switch_to_mac  &switch_to_windows  &switch_to_ipad  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans  &trans
-                &bt BT_CLR  &toggle_gaming  &trans              &trans           &trans        &trans            &trans  &trans  &trans  &trans  &trans  &bootloader
+                            &switch_to_mac  &switch_to_linux    &switch_to_ipad  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans  &trans
+                &bt BT_CLR  &tog DOTA       &tog TIRO           &trans           &trans        &trans            &trans  &trans  &trans  &trans  &trans  &bootloader
                                                                 &trans           &trans        &trans            &trans  &trans  &trans
-            >;
-        };
-
-        // Liga e desliga em ADJ ou com Esc + Del dos polegares.
-        gaming_layer {
-            label = "GAMING";
-            bindings = <
-                         &kp TAB    &kp Q  &kp W    &kp E      &kp R        &kp Y    &kp U   &kp I      &kp O    &kp P
-                         &kp LSHFT  &kp A  &kp S    &kp D      &kp F        &kp H    &kp J   &kp K      &kp L    &kp SEMI
-                &kp ESC  &kp LCTRL  &kp Z  &kp X    &kp C      &kp V        &kp N    &kp M   &kp COMMA  &kp DOT  &kp FSLH  &toggle_gaming
-                                           &kp ESC  &kp SPACE  &kp TAB      &kp RET  &trans  &trans
             >;
         };
     };

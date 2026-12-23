@@ -21,7 +21,7 @@ Minha config [ZMK](https://zmk.dev/) (v0.3) para o [TOTEM](https://github.com/GE
 | [`config/boards/shields/totem`](config/boards/shields/totem) | Hardware: metades e dongle |
 | [`build.yaml`](build.yaml) | Firmwares que o GitHub compila |
 
-A layer `WINDOWS` é a que uso no Linux.
+`MAC` e `LINUX` são as layers base. Para jogar há duas, ligadas pelos polegares a partir da `LINUX`: `DOTA` (Esc + Del) e `TIRO` (Esc + Enter), esta para CS e ARC Raiders.
 
 ## Mudar o keymap
 

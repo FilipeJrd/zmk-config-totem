@@ -3,7 +3,7 @@
 // Mesmas teclas nas duas layers base, cada uma com a sua ação.
 #define COMBO_MAC_LINUX(name, keys, mac_binding, linux_binding) \
     COMBO_BASE(name##_mac, keys, mac_binding, MAC) \
-    COMBO_BASE(name##_linux, keys, linux_binding, WINDOWS)
+    COMBO_BASE(name##_linux, keys, linux_binding, LINUX)
 
 #define COMBO_BASE(name, keys, binding, layer) \
     combo_##name { \
@@ -22,21 +22,20 @@
         COMBO_MAC_LINUX(spotlight,    LH0 RH0,         &kp LG(SPACE), &kp LA(SPACE))
         COMBO_MAC_LINUX(sticky_shift, RT1 RT3,         &sk LSHFT,     &sk LSHFT)
         COMBO_MAC_LINUX(caps_word,    RT1 RT2 RT3,     &caps_word,    &caps_word)
-        COMBO_MAC_LINUX(app_switcher, LM4 LM3 LM2 LM1, &mac_app_sw,   &win_app_sw)
-        COMBO_MAC_LINUX(copy,         LB3 LB2,         &kp LG(C),     &kp LC(C))
-        COMBO_MAC_LINUX(paste,        LB2 LB1,         &kp LG(V),     &kp LC(V))
-        COMBO_MAC_LINUX(cut,          LB3 LB1,         &kp LG(X),     &kp LC(X))
-        COMBO_MAC_LINUX(undo,         LB4 LB3,         &kp LG(Z),     &kp LC(Z))
-        COMBO_MAC_LINUX(select,       LM4 LM1,         &kp LG(A),     &kp LC(A))
-        COMBO_MAC_LINUX(find,         LM2 LM1,         &kp LG(F),     &kp LC(F))
-        COMBO_MAC_LINUX(close_window, LT3 LT1,         &kp LG(W),     &kp LC(W))
+        COMBO_MAC_LINUX(app_switcher, LM4 LM3 LM2 LM1, &mac_app_sw,   &linux_app_sw)
 
-        // Sem a pausa de 150 ms, para funcionar no meio do jogo.
-        combo_toggle_gaming {
+        // Modos de jogo. Sem a pausa de 150 ms, para funcionar no meio do jogo.
+        combo_toggle_dota {
             timeout-ms = <50>;
             key-positions = <LH2 RH2>;
-            bindings = <&toggle_gaming>;
-            layers = <WINDOWS GAMING>;
+            bindings = <&tog DOTA>;
+            layers = <LINUX DOTA>;
+        };
+        combo_toggle_tiro {
+            timeout-ms = <50>;
+            key-positions = <LH2 RH0>;
+            bindings = <&tog TIRO>;
+            layers = <LINUX TIRO>;
         };
     };
 };
