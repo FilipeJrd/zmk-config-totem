@@ -51,26 +51,9 @@
     };
 
     macros {
-        ZMK_MACRO(switch_to_mac, bindings= <&bt BT_SEL 0 &to MAC>;)
-        ZMK_MACRO(switch_to_ipad, bindings= <&bt BT_SEL 2 &to MAC>;)
-        ZMK_MACRO(switch_to_linux, bindings= <&bt BT_SEL 1 &to LINUX>;)
-
-        linux_app_sw: linux_app_sw {
-            label = "LINUX_APP_SWITCHER";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_press &kp LALT>
-                , <&macro_tap &kp TAB>
-                , <&macro_press &mo NAVIGATION>
-                , <&macro_pause_for_release>
-                , <&macro_release &mo NAVIGATION>
-                , <&macro_release &kp LALT>
-                ;
-        };
-
-        mac_app_sw: mac_app_sw {
-            label = "MAC_APP_SWITCHER";
+        // Cmd+Tab no Mac e Super+Tab no KDE. Segurando, as setas de NAV andam entre as janelas.
+        app_sw: app_sw {
+            label = "APP_SWITCHER";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings

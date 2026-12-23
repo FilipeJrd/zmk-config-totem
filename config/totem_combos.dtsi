@@ -1,41 +1,36 @@
 // Combos. As posições (LT1, RH0...) estão no mapa em totem.keymap.
 
-// Mesmas teclas nas duas layers base, cada uma com a sua ação.
-#define COMBO_MAC_LINUX(name, keys, mac_binding, linux_binding) \
-    COMBO_BASE(name##_mac, keys, mac_binding, MAC) \
-    COMBO_BASE(name##_linux, keys, linux_binding, LINUX)
-
-#define COMBO_BASE(name, keys, binding, layer) \
+#define COMBO(name, keys, binding) \
     combo_##name { \
         timeout-ms = <50>; \
         require-prior-idle-ms = <150>; \
         key-positions = <keys>; \
         bindings = <binding>; \
-        layers = <layer>; \
+        layers = <BASE>; \
+    };
+
+// Modos de jogo. Sem a pausa de 150 ms, para funcionar no meio do jogo, e com
+// folga maior porque os polegares ficam em metades diferentes.
+#define COMBO_JOGO(name, keys, binding, on_layers) \
+    combo_##name { \
+        timeout-ms = <100>; \
+        key-positions = <keys>; \
+        bindings = <binding>; \
+        layers = <on_layers>; \
     };
 
 / {
     combos {
         compatible = "zmk,combos";
 
-        //              nome, teclas, no Mac, no Linux
-        COMBO_MAC_LINUX(spotlight,    LH0 RH0,         &kp LG(SPACE), &kp LA(SPACE))
-        COMBO_MAC_LINUX(sticky_shift, RT1 RT3,         &sk LSHFT,     &sk LSHFT)
-        COMBO_MAC_LINUX(caps_word,    RT1 RT2 RT3,     &caps_word,    &caps_word)
-        COMBO_MAC_LINUX(app_switcher, LM4 LM3 LM2 LM1, &mac_app_sw,   &linux_app_sw)
+        COMBO(spotlight,    LH0 RH0,         &kp LG(SPACE))
+        COMBO(sticky_shift, RT1 RT3,         &sk LSHFT)
+        COMBO(caps_word,    RT1 RT2 RT3,     &caps_word)
+        COMBO(app_switcher, LM4 LM3 LM2 LM1, &app_sw)
 
-        // Modos de jogo. Sem a pausa de 150 ms, para funcionar no meio do jogo.
-        combo_toggle_dota {
-            timeout-ms = <50>;
-            key-positions = <LH2 RH2>;
-            bindings = <&tog DOTA>;
-            layers = <LINUX DOTA>;
-        };
-        combo_toggle_tiro {
-            timeout-ms = <50>;
-            key-positions = <LH2 RH0>;
-            bindings = <&tog TIRO>;
-            layers = <LINUX TIRO>;
-        };
+        COMBO_JOGO(dota,         LH2 RH2, &tog DOTA, BASE DOTA)
+        COMBO_JOGO(tiro,         LH2 RH0, &tog TIRO, BASE TIRO)
+        COMBO_JOGO(tiro_to_dota, LH2 RH2, &to DOTA,  TIRO)
+        COMBO_JOGO(dota_to_tiro, LH2 RH0, &to TIRO,  DOTA)
     };
 };
