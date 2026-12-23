@@ -4,39 +4,48 @@
   <img alt="TOTEM logo font" src="/docs/images/TOTEM_logo_bright.svg">
 </picture>
 
-# ZMK CONFIG FOR THE TOTEM SPLIT KEYBOARD
+# Meu TOTEM
 
-[Here](https://github.com/GEIGEIGEIST/totem) you can find the hardware files and build guide.\
-[Here](https://github.com/GEIGEIGEIST/qmk-config-totem) you can find the QMK config for the TOTEM.
-
-TOTEM is a 38 key column-staggered split keyboard running [ZMK](https://zmk.dev/) or [QMK](https://docs.qmk.fm/). It's meant to be used with a SEEED XIAO BLE or RP2040.
-
-
-![TOTEM layout](/docs/images/TOTEM_layout.svg)
-
-
-
-## MEU KEYMAP
+Minha config [ZMK](https://zmk.dev/) (v0.3) para o [TOTEM](https://github.com/GEIGEIGEIST/totem), um teclado split de 38 teclas. Uso com um dongle USB, no Mac e no Linux.
 
 ![Layers e combos do meu keymap](/docs/images/keymap.svg)
 
-A imagem é refeita a cada commit que muda o keymap. Ative o hook uma vez por clone:
+## Onde fica cada coisa
 
-```sh
-git config core.hooksPath .githooks
-```
+| Arquivo | O que tem |
+|---|---|
+| [`config/totem.keymap`](config/totem.keymap) | Layers e mapa das posições das teclas |
+| [`config/totem_combos.dtsi`](config/totem_combos.dtsi) | Combos |
+| [`config/totem_behaviors.dtsi`](config/totem_behaviors.dtsi) | Home row mods, teclas de layer e macros |
+| [`config/totem.conf`](config/totem.conf) | Opções do ZMK |
+| [`config/boards/shields/totem`](config/boards/shields/totem) | Hardware: metades e dongle |
+| [`build.yaml`](build.yaml) | Firmwares que o GitHub compila |
 
-Para gerar na mão: `python3 scripts/draw_keymap.py`.
+A layer `WINDOWS` é a que uso no Linux.
 
-## HOW TO USE
+## Mudar o keymap
 
-- fork this repo
-- `git clone` your repo, to create a local copy on your PC (you can use the [command line](https://www.atlassian.com/git/tutorials) or [github desktop](https://desktop.github.com/))
-- adjust the totem.keymap file (find all the keycodes on [the zmk docs pages](https://zmk.dev/docs/codes/))
-- `git push` your repo to your fork
-- on the GitHub page of your fork navigate to "Actions"
-- scroll down and unzip the `firmware.zip` archive that contains the latest firmware
-- connect the left half of the TOTEM to your PC, press reset twice
-- the keyboard should now appear as a mass storage device
-- drag'n'drop the `totem_left-seeeduino_xiao_ble-zmk.uf2` file from the archive onto the storage device
-- repeat this process with the right half and the `totem_right-seeeduino_xiao_ble-zmk.uf2` file.
+1. Uma vez por clone, ative o hook que refaz o diagrama: `git config core.hooksPath .githooks`
+2. Edite os arquivos acima. Os códigos das teclas estão na [documentação do ZMK](https://zmk.dev/docs/keymaps/list-of-keycodes).
+3. Faça commit e push. O GitHub compila em **Actions**, e o firmware fica no fim da página do build.
+
+Para refazer o diagrama na mão: `python3 scripts/draw_keymap.py`.
+
+## Gravar
+
+Quase sempre basta o dongle, porque é nele que o keymap roda.
+
+1. Aperte reset duas vezes no dongle. Ele aparece como um pendrive.
+2. Copie `totem_dongle-seeeduino_xiao_ble-zmk.uf2` para dentro dele.
+
+As metades (`totem_left` e `totem_right`) só precisam ser gravadas de novo quando muda a versão do ZMK ou algum arquivo delas em `config/boards/shields/totem`. O processo é o mesmo.
+
+## Cuidados com o ZMK Studio
+
+- O que é editado no Studio fica salvo no dongle e vale mais que o keymap gravado. Copie as mudanças para este repo.
+- "Restore Stock Settings" apaga essas edições e volta ao keymap do firmware.
+- Apagar ou reordenar layers muda a numeração delas. Depois de gravar uma mudança dessas, use "Restore Stock Settings".
+
+## Créditos
+
+Baseado no [zmk-config-totem](https://github.com/GEIGEIGEIST/zmk-config-totem) do GEIGEIGEIST.
