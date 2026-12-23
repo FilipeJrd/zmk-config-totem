@@ -16,6 +16,18 @@ TOTEM is a 38 key column-staggered split keyboard running [ZMK](https://zmk.dev/
 
 
 
+## MEU KEYMAP
+
+![Layers e combos do meu keymap](/docs/images/keymap.svg)
+
+A imagem é refeita a cada commit que muda o keymap. Ative o hook uma vez por clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Para gerar na mão: `python3 scripts/draw_keymap.py`.
+
 ## HOW TO USE
 
 - fork this repo
