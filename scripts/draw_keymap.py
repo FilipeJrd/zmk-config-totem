@@ -19,10 +19,10 @@ for m in re.finditer(r'(\w+_layer) \{[^{}]*?bindings\s*=\s*<(.*?)>;',km,re.S):
 for n,k in L.items(): assert len(k)==38,(n,len(k))
 if L['mac_layer'] != L['windows_layer']:
     raise SystemExit('As layers MAC e WINDOWS ficaram diferentes: desenhe as duas em `sec`')
-S=dict(SEMI=';',COMMA=',',DOT='.',FSLH='/',SQT="'",TAB='Tab',ESC='Esc',SPACE='Espaço',RET='Enter',BSPC='Bksp',DEL='Del',EXCL='!',AT='@',HASH='#',DLLR='$',PRCNT='%',CARET='^',AMPS='&',KP_MULTIPLY='*',LPAR='(',RPAR=')',GRAVE='`',TILDE='~',MINUS='-',EQUAL='=',LBKT='[',RBKT=']',BSLH='\\',UNDER='_',PLUS='+',LBRC='{',RBRC='}',PIPE='|',LEFT='←',DOWN='↓',UP='↑',RIGHT='→',HOME='Home',END='End',PG_DN='PgDn',PG_UP='PgUp',LGUI='Super',RGUI='Super',LALT='Alt',RALT='AltGr',LCTRL='Ctrl',RCTRL='Ctrl',LSHFT='Shift',RSHFT='Shift')
+S=dict(SEMI=';',COMMA=',',DOT='.',FSLH='/',SQT="'",TAB='Tab',ESC='Esc',SPACE='Espaço',RET='Enter',BSPC='Bksp',DEL='Del',EXCL='!',DQT='"',AT='@',HASH='#',DLLR='$',PRCNT='%',CARET='^',AMPS='&',KP_MULTIPLY='*',LPAR='(',RPAR=')',GRAVE='`',TILDE='~',MINUS='-',EQUAL='=',LBKT='[',RBKT=']',BSLH='\\',UNDER='_',PLUS='+',LBRC='{',RBRC='}',PIPE='|',LEFT='←',DOWN='↓',UP='↑',RIGHT='→',HOME='Home',END='End',PG_DN='PgDn',PG_UP='PgUp',LGUI='Super',RGUI='Super',LALT='Alt',RALT='AltGr',LCTRL='Ctrl',RCTRL='Ctrl',LSHFT='Shift',RSHFT='Shift')
 S.update({f'N{i}':str(i) for i in range(10)})
 LY={'NAVIGATION':('NAV','nav'),'NUM_LAYER':('NUM','num'),'SYMBOL':('SÍMB','sym')}
-SP={'&switch_to_mac':('Mac','layer'),'&switch_to_windows':('Linux','layer'),'&switch_to_ipad':('iPad','layer'),'&bootloader':('Boot','dir. só'),'&studio_unlock':('Studio','destrava'),'&bt BT_CLR':('BT','limpar'),'&bt BT_SEL 3':('BT 4',''),'&bt BT_SEL 4':('BT 5','inativo')}
+SP={'&toggle_gaming':('Jogos','alterna'),'&switch_to_mac':('Mac','layer'),'&switch_to_windows':('Linux','layer'),'&switch_to_ipad':('iPad','layer'),'&bootloader':('Boot','dir. só'),'&studio_unlock':('Studio','destrava'),'&bt BT_CLR':('BT','limpar'),'&bt BT_SEL 3':('BT 4',''),'&bt BT_SEL 4':('BT 5','inativo')}
 def lab(b):
     p=b.split()
     if b=='&trans': return None
@@ -49,7 +49,7 @@ sec=[('Base: Mac e Linux','As duas são iguais.|A segunda linha é o que a tecla
 ('Símbolos','Segure Bksp (polegar direito central).','symbol_layer',{36:('Bksp','sym')}),
 ('Navegação','Segure Espaço (polegar esquerdo central).','navigation_layer',{33:('Espaço','nav')}),
 ('Ajustes','Segure Tab e depois Bksp, nessa ordem.','adjust_layer',{34:('Tab','num'),36:('Bksp','sym')}),
-('Jogos','Liga e desliga com Esc + Del dos polegares, só a partir da layer Linux.|Bksp e Del continuam iguais aos da base.','gaming_layer',{})]
+('Jogos','Liga em Ajustes (tecla Jogos) ou com Esc + Del dos polegares, este só a partir da layer Linux.|Bksp e Del continuam iguais aos da base.','gaming_layer',{})]
 ACT = {'Z': 'Desfazer', 'C': 'Copiar', 'V': 'Colar', 'X': 'Recortar', 'A': 'Selecionar tudo', 'F': 'Buscar', 'W': 'Fechar aba ou janela'}
 ACT = {f'&kp {mod}({k})': v for mod in ('LC', 'LG') for k, v in ACT.items()}
 ACT.update({'&kp LA(SPACE)': 'Spotlight / Alt+Espaço', '&kp LG(SPACE)': 'Spotlight / Alt+Espaço', '&sk LSHFT': 'Shift na próxima letra',
